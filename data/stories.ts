@@ -120,20 +120,5 @@ export const stories: Story[] = [
       { word: 'enchanted', word_ar: 'مسحورة', animation: 'pulse' },
       { word: 'fairies', word_ar: 'الجنيات', animation: 'wobble' },
     ],
-  },
-  {
-    id: 'superhero-champion',
-    imageUrl: 'https://i.postimg.cc/HxNXf9Yw/mghamrt-alghabt-alshryt-1-1.png',
-    title: 'Superhero Champion',
-    title_ar: 'البطل الخارق',
-    description: 'Discover your unique superpower and save the city from a silly villain in this action-packed comic book style story.',
-    description_ar: 'اكتشف قوتك الخارقة الفريدة وأنقذ المدينة من شرير سخيف في هذه القصة المليئة بالإثارة بأسلوب القصص المصورة.',
-    price: 10,
-    theme: 'heroism',
-     interactiveWords: [
-      { word: 'superpower', word_ar: 'قوتك الخارقة', animation: 'jump' },
-      { word: 'save', word_ar: 'أنقذ', animation: 'pulse' },
-      { word: 'action-packed', word_ar: 'المليئة بالإثارة', animation: 'wobble' },
-    ],
   }
 ];
