@@ -1,0 +1,62 @@
+
+import React, { ReactNode } from 'react';
+import Header from './Header';
+import Footer from './Footer';
+
+
+const AnimatedBackground: React.FC = () => {
+  return (
+    <div className="fixed top-0 left-0 w-full h-full -z-20 overflow-hidden">
+      <div className="stars animate-stars"></div>
+      <div className="wave-effect animate-wave"></div>
+    </div>
+  );
+};
+
+
+const WhatsAppButton: React.FC = () => {
+    const whatsappNumber = "+96566449214";
+    const url = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}`;
+
+    return (
+        <a 
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center"
+            aria-label="Chat on WhatsApp"
+        >
+           <svg
+                viewBox="0 0 24 24"
+                className="w-8 h-8"
+                fill="white"
+            >
+                <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.885-.002 2.024.63 3.965 1.739 5.625l-1.168 4.253 4.418-1.162zm4.905-6.487c-.152-.076-1.023-.504-1.182-.56s-.275-.076-.39.076c-.116.152-.448.56-.55.676-.102.116-.19.121-.338.045s-1.011-.37-1.924-1.189c-.712-.636-1.197-1.425-1.34-1.666-.142-.24-.016-.38.068-.51s.152-.19.228-.287.102-.152.152-.254.025-.19-.025-.338c-.05-.142-.39-.943-.537-1.29-.142-.346-.292-.297-.39-.302s-.19-.005-.275-.005c-.085 0-.225.025-.338.152s-.448.433-.448 1.062c0 .628.468 1.233.523 1.308.055.076.92 1.475 2.231 2.06.313.136.557.217.752.282.25.081.47.073.639.045.19-.034 1.023-.418 1.168-.822.147-.403.147-.75.102-.822s-.076-.116-.152-.19z"
+                />
+            </svg>
+        </a>
+    );
+};
+
+
+interface LayoutProps {
+  children: ReactNode;
+}
+
+const Layout: React.FC<LayoutProps> = ({ children }) => {
+  return (
+    <div className="min-h-screen flex flex-col bg-transparent text-gray-900 dark:text-gray-100 font-sans">
+       <div className="fixed top-0 left-0 right-0 h-screen w-full -z-10 bg-dark-animated-gradient bg-[length:400%_400%] animate-gradient-bg"></div>
+       <AnimatedBackground />
+      <Header />
+      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-28 sm:py-32">
+        {children}
+      </main>
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
+};
+
+export default Layout;

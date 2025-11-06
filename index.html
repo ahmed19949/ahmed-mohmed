@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale-1.0" />
+    <title>Paper Story | قصة ورق</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Cairo', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                DEFAULT: '#8B5CF6',
+                '50': '#F5F3FF',
+                '100': '#EDE9FE',
+                '200': '#DDD6FE',
+                '300': '#C4B5FD',
+                '400': '#A78BFA',
+                '500': '#8B5CF6',
+                '600': '#7C3AED',
+                '700': '#6D28D9',
+                '800': '#5B21B6',
+                '900': '#4C1D95',
+                '950': '#2E1065'
+              },
+              secondary: {
+                DEFAULT: '#EC4899',
+                '50': '#FDF2F8',
+                '100': '#FCE7F3',
+                '200': '#FBCFE8',
+                '300': '#F9A8D4',
+                '400': '#F472B6',
+                '500': '#EC4899',
+                '600': '#DB2777',
+                '700': '#BE185D',
+                '800': '#9D174D',
+                '900': '#831843',
+                '950': '#500724'
+              }
+            },
+            animation: {
+              'gradient-bg': 'gradientShift 20s ease infinite',
+              'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+              'fade-in-down': 'fadeInDown 0.8s ease-out forwards',
+              'float': 'float 6s ease-in-out infinite',
+              'wave': 'wave 25s cubic-bezier(0.5, 0.5, 0.5, 0.5) infinite',
+              'stars': 'stars 60s linear infinite',
+            },
+            keyframes: {
+              gradientShift: {
+                '0%, 100%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+              },
+              fadeInUp: {
+                '0%': { opacity: 0, transform: 'translateY(20px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' },
+              },
+              fadeInDown: {
+                '0%': { opacity: 0, transform: 'translateY(-20px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' },
+              },
+              float: {
+                '0%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-20px)' },
+                '100%': { transform: 'translateY(0px)' },
+              },
+              wave: {
+                '0%': { transform: 'translateX(0) translateY(0) rotate(0deg)' },
+                '100%': { transform: 'translateX(500px) translateY(100px) rotate(360deg)' },
+              },
+              stars: {
+                'from': { transform: 'translateY(0px)' },
+                'to': { transform: 'translateY(-2000px)' },
+              },
+            },
+            backgroundImage: {
+              'dark-animated-gradient': 'linear-gradient(-45deg, #6D28D9, #9933CC, #E639A6, #DB2777)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .stars {
+        background: black url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/1231630/stars.png) repeat;
+        position: absolute;
+        top: 0;
+        left:0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        z-index: -10;
+      }
+      .wave-effect {
+        position: absolute;
+        width: 3000px;
+        height: 3000px;
+        top: -1500px;
+        left: -500px;
+        background-color: rgba(230, 57, 166, 0.2); /* #E639A6 with alpha */
+        border-radius: 45%;
+        filter: opacity(0.2);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.552.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
