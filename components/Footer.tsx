@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
         <div className="flex justify-center gap-6 mb-4">
           <a href="https://www.instagram.com/waraqpress/?hl=ar" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-secondary transition-colors"><Instagram /></a>
         </div>
-        <p>&copy; {new Date().getFullYear()} Paper Story. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} قصة ورق. All rights reserved.</p>
       </div>
     </footer>
   );

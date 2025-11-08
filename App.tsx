@@ -1,9 +1,9 @@
-
 import React from 'react';
 import { HashRouter, Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { CartProvider } from './contexts/CartContext';
 import Layout from './components/Layout';
+// Fix: Import HomePage to use for the root route.
 import HomePage from './pages/HomePage';
 import StoriesCollectionPage from './pages/StoriesCollectionPage';
 import StoryCreatorPage from './pages/StoryCreatorPage';
@@ -22,6 +22,7 @@ const App: React.FC = () => {
         <HashRouter>
           <Layout>
             <Routes>
+              {/* Fix: Use HomePage for the root path to ensure a valid module is loaded. */}
               <Route path="/" element={<HomePage />} />
               <Route path="/stories" element={<StoriesCollectionPage />} />
               <Route path="/create" element={<StoryCreatorPage />} />
